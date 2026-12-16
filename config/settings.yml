@@ -1,0 +1,50 @@
+discourse_choujiang:
+  choujiang_enabled:
+    default: true
+    client: true
+  choujiang_tag:
+    default: "抽奖活动"
+    client: true
+  choujiang_drawn_tag:
+    default: "抽奖结束"
+    client: true
+  choujiang_timezone:
+    default: "Asia/Shanghai"
+    client: true
+  choujiang_creator_cost:
+    default: 0
+  choujiang_allow_edit:
+    default: true
+    client: true
+  choujiang_edit_cost:
+    default: 0
+    depends_on:
+      - choujiang_allow_edit
+    depends_behavior: "hidden"
+
+  choujiang_staff_only_create:
+    default: true
+  choujiang_allowed_create_groups:
+    type: group_list
+    list_type: compact
+    default: ""
+    allow_any: false
+    refresh: true
+    area: "group_permissions"
+  choujiang_allowed_create_category_ids:
+    type: category_list
+    list_type: compact
+    default: ""
+  choujiang_max_winners:
+    default: 100
+    client: true
+  choujiang_max_participation_cost:
+    default: 10000
+    client: true
+  choujiang_max_minimum_points:
+    default: 1000000
+    client: true
+  choujiang_schedule_enabled:
+    default: true
+    client: true
+    description: "抽奖日程块本身的总开关。是否把它放进侧边栏由「Kpann Sidebar」组件里的设置决定。"

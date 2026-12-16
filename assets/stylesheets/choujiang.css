@@ -1,0 +1,1925 @@
+.discourse-post-event.choujiang-card {
+  --choujiang-event-accent: red;
+  --choujiang-event-accent-soft: var(
+    --tertiary-very-low,
+    var(--primary-very-low)
+  );
+  --choujiang-event-icon-color: var(--primary-high);
+  --choujiang-event-action-bg: var(--primary-very-low);
+  display: flex;
+  justify-content: center;
+}
+
+.composer-choujiang-node {
+  border: 1px solid var(--primary-low);
+  border-radius: 8px;
+  background: var(--secondary);
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  box-shadow: 0 1px 0 var(--primary-100);
+}
+
+.composer-choujiang__header,
+.composer-choujiang__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+
+.composer-choujiang__header > *,
+.composer-choujiang__grid > * {
+  min-width: 0;
+}
+
+.composer-choujiang__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0.5rem;
+}
+
+.composer-choujiang__actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.composer-choujiang__field {
+  display: grid;
+  gap: 0.25rem;
+  font-size: var(--font-down-1);
+  color: var(--primary-medium);
+}
+
+.composer-choujiang__name-input,
+.composer-choujiang__prize-input,
+.composer-choujiang__draw-time-input,
+.composer-choujiang__winners-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.composer-choujiang__description {
+  margin: 0.5rem 0 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 700px) {
+  .composer-choujiang__header,
+  .composer-choujiang__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .composer-choujiang__actions {
+    justify-content: flex-start;
+  }
+}
+
+.composer-choujiang-preview__title {
+  min-width: 0;
+  font-weight: 700;
+  color: var(--primary-high);
+}
+
+.composer-choujiang-node--preview {
+  border-color: var(--primary-200);
+  background: var(--secondary);
+  box-shadow: 0 0 0 2px var(--primary-100);
+}
+
+.composer-choujiang-preview__settings-button {
+  flex: 0 0 auto;
+  padding: 0.35rem;
+  border-radius: 999px;
+}
+
+.d-editor-preview .composer-choujiang-preview__settings-button {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 1;
+  background: var(--secondary);
+}
+
+.composer-choujiang-preview__settings-button:hover,
+.composer-choujiang-preview__settings-button:focus {
+  background: var(--primary-very-low);
+}
+
+.d-editor-preview [data-choujiang-preview-field] {
+  cursor: pointer;
+}
+
+.d-editor-preview [data-choujiang-preview-field]:hover,
+.d-editor-preview [data-choujiang-preview-field]:focus {
+  background: var(--primary-very-low);
+  outline: 1px solid var(--primary-low);
+  outline-offset: 2px;
+}
+
+.composer-choujiang-preview-inline-editor {
+  display: grid;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+  background: var(--secondary);
+}
+
+/* 贴在所在行下方，和行内文字左对齐，别挤到行右侧 */
+.choujiang-card .composer-choujiang-preview-inline-editor {
+  margin-inline-start: 1.75rem;
+}
+
+.composer-choujiang-preview-inline-editor__field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.composer-choujiang-preview-inline-editor__field > span {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+.composer-choujiang-preview-inline-editor__input,
+.composer-choujiang-preview-inline-editor__textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.composer-choujiang-preview-inline-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.composer-choujiang-preview-inline-editor__error {
+  color: var(--danger);
+  font-size: var(--font-down-1);
+}
+
+.composer-choujiang-preview-inline-editor__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.composer-choujiang-preview-inline-editor__datetime {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.composer-choujiang-preview-inline-editor__datetime input[type="date"] {
+  width: 8.6rem;
+}
+
+.composer-choujiang-preview-inline-editor__datetime input[type="time"] {
+  width: 6rem;
+}
+
+.composer-choujiang-preview-inline-editor__row .composer-choujiang-preview-inline-editor__field {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.composer-choujiang-preview-inline-editor__row input[type="date"] {
+  width: 8.6rem;
+}
+
+.composer-choujiang-preview-inline-editor__row input[type="time"] {
+  width: 6rem;
+}
+
+.composer-choujiang-preview-inline-editor__row input[type="text"],
+.composer-choujiang-preview-inline-editor__row input[type="number"] {
+  width: 7rem;
+}
+
+.composer-choujiang-preview-inline-editor__arrow {
+  padding-bottom: 0.5rem;
+  color: var(--primary-low-mid);
+}
+
+.choujiang-card__start-line {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+/* 人数已经在文字里写了，数字徽章不再重复显示 */
+.choujiang-card__participants-badge {
+  display: none;
+}
+
+.choujiang-card__avatar-more .choujiang-card__avatar-more-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary-low);
+  color: var(--primary-medium);
+  font-size: var(--font-down-2);
+  font-weight: 600;
+}
+
+/* events 风格：卡片内联编辑器 */
+.composer-choujiang__inline-editor {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--primary-low);
+  background: var(--secondary);
+}
+
+.composer-choujiang__inline-editor input {
+  box-sizing: border-box;
+}
+
+.composer-choujiang__inline-name {
+  width: 100%;
+  font-size: var(--font-up-1);
+  font-weight: 600;
+}
+
+.composer-choujiang__inline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.composer-choujiang__inline-row input {
+  flex: 0 1 auto;
+  max-width: 12rem;
+}
+
+.composer-choujiang__inline-label {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+.composer-choujiang__inline-arrow {
+  color: var(--primary-low-mid);
+}
+
+.composer-choujiang-preview__meta {
+  margin-top: 0.5rem;
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+.choujiang-preview__description {
+  margin: 0.5rem 0 0;
+  color: var(--primary);
+}
+
+.d-editor-preview .composer-choujiang-node--preview {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.d-editor-preview
+  .composer-choujiang-node--preview
+  .choujiang-card--composer-preview {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.d-editor-preview .choujiang-card--composer-preview {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.d-editor-preview
+  .composer-choujiang-node--preview
+  .choujiang-card--composer-preview
+  .discourse-post-event-widget {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.d-editor-preview
+  .choujiang-card--composer-preview
+  .discourse-post-event-widget {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.d-editor-preview
+  .composer-choujiang-node--preview
+  .choujiang-card--composer-preview
+  .event-header {
+  grid-template-columns: 3em minmax(0, 1fr) auto;
+  min-width: 0;
+  padding-right: 3rem;
+}
+
+.d-editor-preview .choujiang-card--composer-preview .event-header {
+  grid-template-columns: 3em minmax(0, 1fr) auto;
+  min-width: 0;
+}
+
+.d-editor-preview .choujiang-card--composer-preview .event-info,
+.d-editor-preview .choujiang-card--composer-preview .event-info .name {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.d-editor-preview
+  .composer-choujiang-node--preview
+  .choujiang-card--composer-preview
+  .choujiang-card__row-content {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.d-editor-preview
+  .choujiang-card--composer-preview
+  .composer-choujiang-preview__settings-button {
+  align-self: flex-start;
+}
+
+.d-editor-preview .composer-choujiang-preview__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.d-editor-preview .composer-choujiang-preview__title {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.d-editor-preview .composer-choujiang-preview__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.d-editor-preview .composer-choujiang-preview__meta > span,
+.d-editor-preview .choujiang-preview__description {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.d-editor-preview .composer-choujiang-preview__meta > span {
+  padding: 0.125rem 0.4rem;
+  border-radius: 999px;
+  background: var(--primary-very-low);
+}
+
+.cooked > .discourse-post-event.choujiang-card {
+  display: flex;
+}
+
+.discourse-post-event.choujiang-card .event__section {
+  padding: 0.5em 0.75rem;
+}
+
+.discourse-post-event.choujiang-card .event__section p {
+  margin: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.discourse-post-event.choujiang-card .event__section > .d-icon {
+  padding-right: 0.25em;
+}
+
+.discourse-post-event.choujiang-card .discourse-post-event-widget {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--secondary);
+  border: 1px solid var(--primary-300);
+  border-radius: var(--d-border-radius);
+
+  margin: 5px 0;
+}
+
+.discourse-post-event.choujiang-card
+  .discourse-post-event-widget
+  section:last-child {
+  padding-bottom: 0.75em;
+}
+
+.discourse-post-event.choujiang-card.has-event {
+  flex-direction: column;
+}
+
+.discourse-post-event.choujiang-card .event-header {
+  column-gap: 1em;
+  display: flex;
+  align-items: flex-start;
+  padding: 0.75em;
+}
+
+.discourse-post-event.choujiang-card .event-date {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3em;
+  height: 3em;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+  flex-direction: column;
+}
+
+.discourse-post-event.choujiang-card .event-date .month {
+  text-align: center;
+  color: var(--tertiary);
+  font-size: var(--font-down-2);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.discourse-post-event.choujiang-card .event-date .day {
+  text-align: center;
+  font-size: var(--font-up-1);
+  font-weight: 400;
+}
+
+.discourse-post-event.choujiang-card .event-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-right: 0.5rem;
+}
+
+.discourse-post-event.choujiang-card .event-info .name {
+  font-size: var(--font-up-2);
+  font-weight: 400;
+}
+
+.discourse-post-event.choujiang-card .event-info .status-and-creators {
+  display: flex;
+  align-items: center;
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+  font-weight: 400;
+  margin: 0;
+}
+
+.discourse-post-event.choujiang-card
+  .event-info
+  .status-and-creators
+  .separator {
+  margin: 0 0.25em;
+}
+
+.discourse-post-event.choujiang-card .event-info .status.closed {
+  color: var(--danger-medium);
+}
+
+.discourse-post-event.choujiang-card .event-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75em;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--primary-low);
+}
+
+.discourse-post-event.choujiang-card .event-actions.event-status {
+  margin: 0;
+  gap: 0.75em;
+}
+
+.discourse-post-event.choujiang-card .event-actions.event-status .btn {
+  flex: 1;
+}
+
+.discourse-post-event.choujiang-card .event-description,
+.discourse-post-event.choujiang-card .event-location,
+.discourse-post-event.choujiang-card .event-url,
+.discourse-post-event.choujiang-card .event-dates,
+.discourse-post-event.choujiang-card .event-recurrence,
+.discourse-post-event.choujiang-card .event-chat-channel,
+.discourse-post-event.choujiang-card .event-invitees-avatars-container {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  column-gap: 1em;
+  align-items: center;
+  height: min-content;
+}
+
+.discourse-post-event.choujiang-card .event-description > .d-icon,
+.discourse-post-event.choujiang-card .event-location > .d-icon,
+.discourse-post-event.choujiang-card .event-url > .d-icon,
+.discourse-post-event.choujiang-card .event-dates > .d-icon,
+.discourse-post-event.choujiang-card .event-recurrence > .d-icon,
+.discourse-post-event.choujiang-card .event-chat-channel > .d-icon,
+.discourse-post-event.choujiang-card
+  .event-invitees-avatars-container
+  > .d-icon {
+  color: var(--primary-high);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.discourse-post-event.choujiang-card .event-description {
+  align-items: start;
+  padding-right: 2em;
+}
+
+.discourse-post-event.choujiang-card .event-description > .d-icon {
+  margin-top: 0.25em;
+}
+
+.discourse-post-event.choujiang-card .event-recurrence {
+  color: var(--primary-medium);
+  padding-top: 0;
+}
+
+.discourse-post-event.choujiang-card .event-recurrence > .d-icon {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+.discourse-post-event.choujiang-card .event-recurrence > :not(.d-icon) {
+  font-size: var(--font-down-1);
+}
+
+.discourse-post-event.choujiang-card .cooked-date,
+.discourse-post-event.choujiang-card .participants,
+.discourse-post-event.choujiang-card .event-url .url {
+  font-size: var(--base-font-size);
+  font-weight: 400;
+  border-bottom: none;
+  margin: 0;
+}
+
+.discourse-post-event.choujiang-card .event__section.no-rsvp {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  column-gap: 1em;
+  align-items: center;
+}
+
+.discourse-post-event.choujiang-card p.no-rsvp-description {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+  font-weight: 400;
+  grid-column-start: 2;
+}
+
+.discourse-post-event.choujiang-card .event-invitees-icon {
+  position: relative;
+  display: flex;
+  margin: 0 auto;
+  color: var(--primary-high);
+}
+
+.discourse-post-event.choujiang-card .event-dates {
+  height: 24px;
+}
+
+@media screen and (max-width: 480px) {
+  .composer-choujiang-node {
+    padding: 0.65rem;
+  }
+
+  .composer-choujiang__header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .composer-choujiang__actions {
+    justify-content: flex-end;
+  }
+
+  .composer-choujiang__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .composer-choujiang-preview__header {
+    align-items: flex-start;
+  }
+
+  .composer-choujiang-preview__title {
+    white-space: normal;
+  }
+
+  .composer-choujiang-preview__meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.choujiang-card__reveal-wrap {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.choujiang-card__reveal-wrap .choujiang-result-toggle {
+  width: 100%;
+}
+
+.choujiang-card__winner-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  width: 100%;
+  margin-top: 0.75em;
+}
+
+.choujiang-card__winner-row[hidden],
+.choujiang-card__encourage-tip[hidden] {
+  display: none;
+}
+
+.choujiang-card__winner-row .winner-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2em;
+  padding: 0.25em 0.6em;
+  color: var(--primary);
+  text-decoration: none;
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+  background: var(--secondary);
+  font-size: var(--font-down-1);
+  font-weight: 400;
+}
+
+.choujiang-card__winner-row .winner-link:hover,
+.choujiang-card__winner-row .winner-link:focus {
+  background: var(--primary-very-low);
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.choujiang-card__no-winner .title {
+  color: var(--primary);
+  display: block;
+  font-weight: 600;
+}
+
+.choujiang-card__no-winner .text {
+  display: block;
+}
+
+.choujiang-form .control-group {
+  margin-bottom: 1rem;
+}
+
+.choujiang-form .control-group label {
+  display: block;
+  margin-bottom: 0.35em;
+  font-weight: 600;
+}
+
+.choujiang-form .control-group input,
+.choujiang-form .control-group select {
+  width: 100%;
+}
+
+.choujiang-form .control-group .error {
+  color: var(--danger);
+  font-size: var(--font-down-1);
+}
+
+.choujiang-form .control-group .description {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+.choujiang-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.choujiang-modal__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.choujiang-modal__section-title {
+  margin: 0;
+  font-size: var(--font-up-1);
+}
+
+.choujiang-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.choujiang-field--wide {
+  grid-column: 1 / -1;
+}
+
+.choujiang-field__label {
+  font-weight: 600;
+}
+
+.choujiang-field__control {
+  min-width: 0;
+}
+
+.choujiang-field__validation {
+  color: var(--danger);
+  font-size: var(--font-down-1);
+}
+
+.choujiang-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.choujiang-modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.choujiang-modal__field.--wide {
+  grid-column: 1 / -1;
+}
+
+.choujiang-modal__input,
+.choujiang-modal__textarea,
+.choujiang-modal__timezone {
+  width: 100%;
+}
+
+.choujiang-modal__error {
+  color: var(--danger);
+  font-size: var(--font-down-1);
+}
+
+.choujiang-modal__image-uploader .file-uploader__preview {
+  width: 100%;
+  max-width: 100%;
+}
+
+.choujiang-creation-modal .modal-footer .btn {
+  border-radius: var(--d-border-radius);
+}
+
+@media screen and (max-width: 600px) {
+  .choujiang-modal__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Calendar-event alignment: keep lottery behavior, make visual rows match
+   discourse-calendar's post-event widget and expose small knobs for mismatches. */
+.discourse-post-event.choujiang-card .discourse-post-event-widget {
+  width: 100%;
+}
+
+.discourse-post-event.choujiang-card .event-date .month {
+  color: var(--choujiang-event-accent);
+}
+
+.discourse-post-event.choujiang-card .event-info .name {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.discourse-post-event.choujiang-card .event-info .status {
+  color: var(--success);
+}
+
+.discourse-post-event.choujiang-card .event-info .status.closed {
+  color: var(--danger-medium);
+}
+
+.discourse-post-event.choujiang-card .event-description > .d-icon,
+.discourse-post-event.choujiang-card .event-location > .d-icon,
+.discourse-post-event.choujiang-card .event-dates > .d-icon,
+.discourse-post-event.choujiang-card .event-recurrence > .d-icon,
+.discourse-post-event.choujiang-card .event-invitees-icon > .d-icon {
+  color: var(--choujiang-event-icon-color);
+  width: 1em;
+  height: 1em;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__meta {
+  color: var(--primary-medium);
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__row {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  column-gap: 1em;
+  align-items: start;
+  height: auto;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__row.event-description {
+  padding-right: 0.75rem;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__row-icon {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  color: var(--choujiang-event-icon-color);
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__row-icon > .d-icon,
+.discourse-post-event.choujiang-card
+  .choujiang-card__row-icon
+  .event-invitees-icon
+  > .d-icon {
+  width: 1em;
+  height: 1em;
+  margin-top: 0.25em;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__row-content {
+  min-width: 0;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__row-content > p {
+  margin: 0;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__image-wrap {
+  margin: 0;
+  max-width: 100%;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__image-wrap .lightbox {
+  display: inline-block;
+  max-width: min(100%, 520px);
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__image {
+  display: block;
+  max-width: 100%;
+  max-height: 18rem;
+  border-radius: var(--d-border-radius);
+  object-fit: contain;
+}
+
+.discourse-post-event.choujiang-card .event-invitees {
+  min-height: 1.75em;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  flex-direction: column;
+}
+
+.discourse-post-event.choujiang-card .event-invitees-avatars-container {
+  width: 100%;
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__row-content.event-invitees-avatars-container {
+  display: block;
+}
+
+.discourse-post-event.choujiang-card .event-invitees.choujiang-card__row {
+  display: grid;
+  justify-content: stretch;
+  overflow-y: visible;
+  flex-direction: initial;
+}
+
+.discourse-post-event.choujiang-card .event-invitees-icon.btn-transparent {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  line-height: 1;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__participants-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  min-width: 1.5em;
+  min-height: 1.5em;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.discourse-post-event.choujiang-card .event-invitees-icon.btn-transparent:hover,
+.discourse-post-event.choujiang-card
+  .event-invitees-icon.btn-transparent:focus {
+  background: transparent;
+  color: var(--primary-high);
+}
+
+.discourse-post-event.choujiang-card .event-invitees-icon .going {
+  font-size: var(--font-down-3);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: var(--secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-medium);
+  box-sizing: border-box;
+  min-width: 1em;
+  height: 1em;
+  max-width: 1.5em;
+  padding: 0 0.15em;
+  line-height: 1;
+}
+
+.discourse-post-event.choujiang-card .event-invitees-icon .going[hidden] {
+  display: none;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__participant-avatars {
+  padding: 0;
+  margin: 0;
+  gap: 0.25em;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__participant-avatars
+  .event-invitee {
+  list-style: none;
+  opacity: 1;
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__participant-avatars
+  .topic-invitee-avatar {
+  position: relative;
+  display: inline-block;
+  padding-right: var(--space-2);
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__participant-avatars
+  .avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__participant-avatars
+  .avatar-flair {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: var(--secondary);
+  border-radius: 50%;
+  height: 1rem;
+  width: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-medium);
+  box-shadow: 0 0 0 1px var(--primary-100);
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__participant-avatars
+  .avatar-flair
+  .d-icon {
+  font-size: var(--font-down-2);
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__participant-avatars
+  .status-going
+  .avatar-flair
+  .d-icon {
+  color: var(--success);
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__participant-avatars
+  .is-winner
+  .avatar-flair
+  .d-icon {
+  color: var(--choujiang-event-accent);
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__participants-panel {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.5em;
+  padding: 0.5em 0 0 4em;
+  border-top: 1px solid var(--primary-low);
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__participants-panel[hidden] {
+  display: none;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__participants-panel-title {
+  margin-bottom: 0.5em;
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__participants-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.35em 0.75em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__participant-list-item {
+  min-width: 0;
+  list-style: none;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__participant-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  max-width: 100%;
+  color: var(--primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__participant-user
+  .username {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.choujiang-participants-modal .choujiang-participants-modal__meta {
+  margin-bottom: var(--space-3);
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+body:has(.choujiang-participants-modal) .user-card,
+body:has(.choujiang-participants-modal) .group-card,
+body:has(.choujiang-participants-modal) .fk-d-menu[data-identifier="usercard"],
+body:has(.choujiang-participants-modal) .fk-d-menu[data-identifier="groupcard"],
+body:has(.choujiang-participants-modal) #user-card,
+body:has(.choujiang-participants-modal) #group-card {
+  z-index: 10001 !important;
+}
+
+.choujiang-participants-modal .choujiang-participants-modal__state,
+.choujiang-participants-modal .choujiang-participants-modal__capped {
+  margin: var(--space-6) 0;
+  color: var(--primary-medium);
+  text-align: center;
+}
+
+.choujiang-participants-modal .choujiang-participants-modal__capped {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-down-1);
+}
+
+.choujiang-participants-modal .choujiang-participants-modal__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  max-height: 40vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.choujiang-participants-modal .choujiang-participants-modal__item {
+  padding: 0.5em 0;
+  border-bottom: 1px solid var(--primary-low);
+  list-style: none;
+}
+
+.choujiang-participants-modal .choujiang-participants-modal__item:last-child {
+  border-bottom: 0;
+}
+
+.choujiang-participants-modal .choujiang-participants-modal__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  max-width: 100%;
+  color: var(--primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.choujiang-participants-modal .choujiang-participants-modal__user .username {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discourse-post-event.choujiang-card
+  .event-info
+  .status-and-creators
+  .created-by {
+  margin-right: 0.25em;
+}
+
+.discourse-post-event.choujiang-card
+  .event-info
+  .status-and-creators
+  .username {
+  margin-left: 0.25em;
+  color: var(--primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discourse-post-event.choujiang-card
+  .event-info
+  .status-and-creators
+  .creators {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.discourse-post-event.choujiang-card
+  .event-info
+  .status-and-creators
+  .creators[hidden] {
+  display: none;
+}
+
+.discourse-post-event.choujiang-card
+  .event-info
+  .status-and-creators
+  .event-creator {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discourse-post-event.choujiang-card
+  .event-info
+  .status-and-creators
+  .event-creator
+  .topic-invitee-avatar {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.choujiang-confetti-popper {
+  position: fixed;
+  bottom: -20px;
+  top: auto;
+  z-index: 10000;
+  font-size: 72px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.2));
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.choujiang-confetti-popper--left {
+  left: 20px;
+  transform: translateY(100px) rotate(-45deg);
+}
+
+.choujiang-confetti-popper--right {
+  right: 20px;
+  transform: translateY(100px) rotate(45deg) scaleX(-1);
+}
+
+.choujiang-confetti-popper--left.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(-15deg);
+}
+
+.choujiang-confetti-popper--right.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(15deg) scaleX(-1);
+}
+
+@media screen and (max-width: 450px) {
+  .discourse-post-event.choujiang-card
+    .event-info
+    .status-and-creators
+    .created-by {
+    display: none;
+  }
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__entry-action {
+  justify-content: stretch;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__reply-cta {
+  display: inline-flex;
+  flex: 1;
+  justify-content: center;
+  pointer-events: none;
+  background: var(--choujiang-event-action-bg);
+  color: var(--primary);
+  border-color: var(--primary-low);
+  font-weight: 600;
+}
+
+.discourse-post-event.choujiang-card .choujiang-card__reveal-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.discourse-post-event.choujiang-card
+  .choujiang-card__reveal-wrap
+  .choujiang-result-toggle {
+  min-height: 2.35em;
+  font-weight: 600;
+}
+
+.discourse-post-event.choujiang-card.is-revealed .discourse-post-event-widget,
+.discourse-post-event.choujiang-card--result.is-revealed
+  .discourse-post-event-widget {
+  box-shadow: 0 0 0 3px var(--choujiang-event-accent-soft);
+}
+
+.choujiang-topic-countdown {
+  display: inline-flex;
+  margin-left: 0.35em;
+  vertical-align: middle;
+}
+
+.choujiang-topic-countdown__badge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 14em;
+  min-height: 1.55em;
+  padding: 0.05em 0.45em;
+  border: 1px solid var(--primary-low);
+  border-radius: 4px;
+  background: var(--secondary);
+  color: var(--primary-medium);
+  font-size: var(--font-down-2);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.choujiang-topic-countdown__badge.is-pending {
+  border-color: var(--tertiary-low);
+  color: var(--tertiary);
+}
+
+.choujiang-topic-countdown__badge.is-drawn {
+  color: var(--primary-medium);
+}
+
+@media screen and (max-width: 450px) {
+  .discourse-post-event.choujiang-card .event-description,
+  .discourse-post-event.choujiang-card .event-location,
+  .discourse-post-event.choujiang-card .event-dates,
+  .discourse-post-event.choujiang-card .event-recurrence,
+  .discourse-post-event.choujiang-card .event__section.no-rsvp {
+    grid-template-columns: 2.5em 1fr;
+    column-gap: 0.75em;
+  }
+
+  .discourse-post-event.choujiang-card .event-header {
+    column-gap: 0.75em;
+  }
+}
+
+/* ==========================================================================
+   2026-10-23 布局补充：在 discourse-events 骨架里补抽奖自己的细节
+   ========================================================================== */
+
+.choujiang-card .choujiang-card__participants-count {
+  margin-left: 0.5em;
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+  white-space: nowrap;
+}
+
+.choujiang-card .choujiang-card__countdown {
+  margin-left: 0.6em;
+  padding: 0 0.5em;
+  border-radius: 999px;
+  background: var(--tertiary-low);
+  color: var(--tertiary);
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.choujiang-card--soon .choujiang-card__countdown {
+  background: var(--danger-low, rgba(228, 87, 53, 0.12));
+  color: var(--danger);
+}
+
+.choujiang-card--due .choujiang-card__countdown {
+  background: var(--primary-low);
+  color: var(--primary-medium);
+}
+
+.choujiang-card .choujiang-card__reply-cta.is-joined {
+  background: var(--primary-very-low);
+  border-color: var(--primary-low);
+  color: var(--primary-medium);
+  cursor: default;
+}
+
+/* 编辑器里的抽奖节点：直接显示卡片，不再画表单 */
+.composer-choujiang-node--card {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.composer-choujiang-node--card .composer-choujiang__card {
+  position: relative;
+}
+
+.composer-choujiang-node--card .composer-choujiang__card-inner {
+  cursor: pointer;
+}
+
+.composer-choujiang-node--card
+  .composer-choujiang__card-inner:hover
+  .choujiang-card__widget {
+  box-shadow: 0 0 0 3px var(--tertiary-low);
+}
+
+.composer-choujiang-node--card
+  .composer-choujiang__card
+  .composer-choujiang-preview__settings-button {
+  display: none;
+}
+
+.composer-choujiang-node--card .composer-choujiang__actions {
+  position: absolute;
+  top: 0.35em;
+  right: 0.35em;
+  display: flex;
+  gap: 0.15em;
+  padding: 0.15em;
+  border-radius: var(--d-border-radius);
+  background: var(--secondary);
+  box-shadow: var(--shadow-card, 0 1px 4px var(--primary-low-mid));
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.composer-choujiang-node--card:hover .composer-choujiang__actions,
+.composer-choujiang-node--card:focus-within .composer-choujiang__actions {
+  opacity: 1;
+}
+
+/* 可点字段的编辑提示 */
+.d-editor-preview .choujiang-card [data-choujiang-preview-field],
+.composer-choujiang-node--card [data-choujiang-preview-field] {
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.d-editor-preview .choujiang-card [data-choujiang-preview-field]:hover,
+.composer-choujiang-node--card [data-choujiang-preview-field]:hover {
+  outline: 1px dashed var(--tertiary);
+  outline-offset: 2px;
+}
+
+
+/* 图片放在卡片底部时，让链接撑满 events 的 16:9 容器 */
+.choujiang-card .event-image > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.choujiang-card .event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 底部图片：整宽、按高度裁切，不留白边 */
+.choujiang-card .event-image {
+  padding: 0;
+  aspect-ratio: auto;
+  max-height: 360px;
+  overflow: hidden;
+  border-top: 1px solid var(--primary-low);
+}
+
+.choujiang-card .event-image > a {
+  display: block;
+  width: 100%;
+}
+
+.choujiang-card .event-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+/* 底部图片（figure）：整宽、限制高度 */
+.choujiang-card .choujiang-card__figure {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--primary-low);
+  line-height: 0;
+}
+
+.choujiang-card .choujiang-card__figure > a {
+  display: block;
+}
+
+.choujiang-card .choujiang-card__image {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+}
+
+/* 抽奖帖同时挂了 events 事件：不显示 events 自己那张卡，只留抽奖卡 */
+.cooked.has-choujiang .discourse-post-event,
+.d-editor-preview.has-choujiang .discourse-post-event {
+  display: none !important;
+}
+
+
+
+/* ==========================================================================
+   抽奖卡：自有类名，样式自己扛（不再依赖 discourse-events 的样式）
+   ========================================================================== */
+
+.choujiang-card {
+  --cj-line: var(--primary-low);
+  --cj-soft: var(--primary-very-low);
+  --cj-muted: var(--primary-medium);
+  display: flex;
+  justify-content: center;
+}
+
+/* 边框与阴影照官方 calendar/events 的帖子卡片（discourse-post-event.scss 的 `.cooked &` 一段）：
+   box-shadow 0 0 0 3px var(--primary-100) + border 1px solid var(--primary-300) + var(--d-border-radius) */
+/* 边框/阴影/圆角/外边距全部照官方 calendar/events 帖子卡片：
+   discourse-post-event.scss 的 `.discourse-post-event-widget .cooked &` 一段 */
+.choujiang-card__widget {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--secondary);
+  box-shadow: 0 0 0 3px var(--primary-100);
+  border: 1px solid var(--primary-300);
+  border-radius: var(--d-border-radius);
+  margin: 5px 0;
+  overflow: hidden;
+}
+
+.choujiang-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75em;
+  padding: 0.75em 0.75em 0.5em;
+}
+
+.choujiang-card__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.2em;
+  padding: 0.25em 0.4em;
+  border-radius: 6px;
+  background: var(--cj-soft);
+  line-height: 1.1;
+  flex: 0 0 auto;
+}
+
+.choujiang-card__month {
+  font-size: var(--font-down-2, 0.8em);
+  color: var(--cj-muted);
+}
+
+.choujiang-card__day {
+  font-size: var(--font-up-1, 1.15em);
+  font-weight: 700;
+}
+
+.choujiang-card__info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.choujiang-card__name {
+  display: block;
+  font-weight: 700;
+  font-size: var(--font-up-1, 1.15em);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.choujiang-card__meta {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  margin-top: 0.15em;
+  font-size: var(--font-down-1, 0.9em);
+  color: var(--cj-muted);
+}
+
+.choujiang-card__status {
+  color: var(--tertiary);
+  font-weight: 600;
+}
+
+.choujiang-card__status--closed {
+  color: var(--cj-muted);
+}
+
+.choujiang-card__settings {
+  flex: 0 0 auto;
+}
+
+.choujiang-card__row {
+  display: flex;
+  gap: 0.5em;
+  padding: 0.4em 0.75em;
+}
+
+.choujiang-card__row-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cj-muted);
+  flex: 0 0 auto;
+}
+
+.choujiang-card__row-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.choujiang-card__row p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.choujiang-card__date-line {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.choujiang-card__countdown {
+  padding: 0 0.5em;
+  border-radius: 999px;
+  background: var(--tertiary-low, rgba(0, 136, 204, 0.1));
+  color: var(--tertiary);
+  font-size: var(--font-down-1, 0.9em);
+  font-weight: 600;
+}
+
+.choujiang-card--soon .choujiang-card__countdown {
+  background: var(--danger-low, rgba(228, 87, 53, 0.12));
+  color: var(--danger);
+}
+
+.choujiang-card--due .choujiang-card__countdown {
+  background: var(--cj-soft);
+  color: var(--cj-muted);
+}
+
+.choujiang-card__desc {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.choujiang-card__row--people {
+  align-items: center;
+}
+
+.choujiang-card__people-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--cj-muted);
+  cursor: pointer;
+}
+
+.choujiang-card__people-body {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+
+.choujiang-card__avatars {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choujiang-card__avatar-item {
+  margin-left: -8px;
+}
+
+.choujiang-card__avatar-item:first-child {
+  margin-left: 0;
+}
+
+.choujiang-card__avatar-item .avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--secondary);
+}
+
+.choujiang-card__avatar-item.is-winner .avatar {
+  box-shadow: 0 0 0 2px var(--tertiary);
+}
+
+.choujiang-card__participants-count {
+  font-size: var(--font-down-1, 0.9em);
+  color: var(--cj-muted);
+}
+
+.choujiang-card__participants-badge {
+  font-size: var(--font-down-2, 0.8em);
+}
+
+.choujiang-card__figure {
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  border-top: 1px solid var(--cj-line);
+}
+
+.choujiang-card__figure img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+}
+
+.choujiang-card__actions {
+  padding: 0.5em 0.75em 0.75em;
+}
+
+.choujiang-card__reply-cta {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.choujiang-card__reply-cta.is-joined {
+  background: var(--cj-soft);
+  border-color: var(--cj-line);
+  color: var(--cj-muted);
+  cursor: default;
+}
+
+.choujiang-card__result {
+  padding: 0.25em 0.75em 0.75em;
+}
+
+.choujiang-card__reveal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.choujiang-card__winner-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: 0.5em;
+}
+
+.choujiang-card__winner {
+  padding: 0.2em 0.6em;
+  border-radius: 999px;
+  background: var(--tertiary-low, rgba(0, 136, 204, 0.1));
+  color: var(--tertiary);
+  font-size: var(--font-down-1, 0.9em);
+  text-decoration: none;
+}
+
+.choujiang-card__winner-row[hidden],
+.choujiang-card__encourage-tip[hidden] {
+  display: none;
+}
+
+.choujiang-card__no-winner p {
+  margin: 0;
+  color: var(--cj-muted);
+  font-size: var(--font-down-1, 0.9em);
+}
+
+.choujiang-card--preview [data-choujiang-preview-field] {
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.choujiang-card--preview [data-choujiang-preview-field]:hover {
+  outline: 1px dashed var(--tertiary);
+  outline-offset: 2px;
+}
+
+/* 区块内多图：沿用 Discourse 默认 lightbox 结构，这里只做间距 */
+.choujiang-card__gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choujiang-card__gallery .lightbox-wrapper {
+  margin: 0;
+  max-width: 12rem;
+}
+
+.choujiang-card__gallery img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--d-border-radius);
+}
+
+.choujiang-card__quit-hint {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+.choujiang-card__row--people {
+  flex-wrap: wrap;
+}
+
+.choujiang-card__quit-hint {
+  flex: 0 0 100%;
+  margin-top: 0.25rem;
+}
+/* ===== 抽奖日程（作为 Kpann Sidebar 的一个块渲染） =====
+   位置与列宽由侧边栏组件决定，这里只管块内部排版。
+   颜色全部走主题变量，不写死。 */
+.choujiang-schedule__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5em;
+  border-bottom: 1px solid var(--primary-low);
+  padding-bottom: 0.5em;
+  margin-bottom: 0.6em;
+}
+
+.choujiang-schedule__heading {
+  margin: 0;
+  font-size: var(--font-0);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.choujiang-schedule__toggle {
+  flex: 0 0 auto;
+  padding: 0;
+  font-size: var(--font-down-1);
+  color: var(--primary-medium);
+}
+
+.choujiang-schedule__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.choujiang-schedule__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+  padding: 0.3em 0;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.choujiang-schedule__item:hover,
+.choujiang-schedule__item:focus-visible {
+  color: var(--tertiary);
+  text-decoration: none;
+}
+
+.choujiang-schedule__date {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4em;
+  padding: 0.15em 0.3em;
+  border-radius: var(--d-border-radius, 4px);
+  background: var(--tertiary-very-low, var(--primary-very-low));
+  color: var(--tertiary);
+  line-height: 1.15;
+}
+
+.choujiang-schedule__month {
+  font-size: var(--font-down-2);
+}
+
+.choujiang-schedule__day {
+  font-size: var(--font-up-1);
+  font-weight: 700;
+}
+
+.choujiang-schedule__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+}
+
+.choujiang-schedule__title {
+  color: var(--primary);
+  font-size: var(--font-down-1);
+  font-weight: 500;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.choujiang-schedule__meta {
+  font-size: var(--font-down-2);
+  line-height: 1.35;
+  color: var(--primary-medium);
+}
+
+.choujiang-schedule__empty {
+  margin: 0;
+  font-size: var(--font-down-1);
+  color: var(--primary-medium);
+}
+
+/* 手机端侧边栏是列表上方的窄条：块头一行、条目紧凑 */
+.tc-right-sidebar.is-mobile-sidebar .choujiang-schedule__header {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0.35em;
+}
+
+.tc-right-sidebar.is-mobile-sidebar .choujiang-schedule__title {
+  -webkit-line-clamp: 1;
+}
